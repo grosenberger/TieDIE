@@ -64,7 +64,7 @@ class ActivityScores:
 		# perform random permutations, get background scores
 		no_gte = 0.0
 		for i in range(0, nperms):
-			permuted_set = random.sample(network_nodes, len(test_set))
+			permuted_set = random.sample(list(network_nodes), len(test_set))
 			p_score = mrObj.scoreReg(permuted_set, set())
 			if p_score >= score:
 				no_gte += 1.0
@@ -154,8 +154,8 @@ class ActivityScores:
 		# of random genes to generate each permutation
 		background_scores = []
 		for i in range(0, nperms):
-			sampled_pos = set(random.sample(self.gene_list, len(pos)))
-			sampled_neg = set(random.sample(self.gene_list, len(neg)))
+			sampled_pos = set(random.sample(list(self.gene_list), len(pos)))
+			sampled_neg = set(random.sample(list(self.gene_list), len(neg)))
 			score = self.scoreReg(sampled_pos, sampled_neg)
 			background_scores.append(score)
 
@@ -179,14 +179,14 @@ class ActivityScores:
 
 		forward_genes = []
 		forward_scores = []
-		for (gene, score) in sorted(scores.iteritems(), key=operator.itemgetter(1), reverse=True):
+		for (gene, score) in sorted(scores.items(), key=operator.itemgetter(1), reverse=True):
 			self.gene_list.append(gene)
 			forward_genes.append(gene)
 			forward_scores.append(score)
 		# ascending order
 		reverse_genes = []
 		reverse_scores = []
-		for (gene, score) in sorted(scores.iteritems(), key=operator.itemgetter(1), reverse=False):
+		for (gene, score) in sorted(scores.items(), key=operator.itemgetter(1), reverse=False):
 			reverse_genes.append(gene)
 			reverse_scores.append(score)
 
